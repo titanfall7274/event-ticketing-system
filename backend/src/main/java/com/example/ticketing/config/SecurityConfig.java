@@ -39,6 +39,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/health").permitAll()
                         .requestMatchers(HttpMethod.POST,
                                 "/api/members/signup", "/api/auth/login").permitAll()
+                        // API 문서. 학습 단계라 열어 둔다. 운영 노출 처리는 Issue #50에서 다룬다.
+                        .requestMatchers(HttpMethod.GET,
+                                "/swagger-ui.html", "/swagger-ui/**",
+                                "/v3/api-docs", "/v3/api-docs/**").permitAll()
                         .anyRequest().authenticated())
 
                 // 아이디/비밀번호 폼 인증 자리에 JWT 검증을 끼워 넣는다
