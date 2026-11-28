@@ -59,3 +59,6 @@ reports/
 # Postman (로컬 워크스페이스 캐시)
 .postman/
 backend/postman/
+
+# 개인 노트 (AI 사용 기록, 회고, 분기 선택 정리)
+notes/
