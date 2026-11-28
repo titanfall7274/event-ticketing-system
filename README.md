@@ -4,15 +4,6 @@
 
 React · Spring Boot · JPA · MySQL · Redis · OCI
 
-<details>
-<summary>Frontend / Backend 구조</summary>
-
-![Frontend / Backend 구조](docs/assets/structure.svg)
-
-> 실제 코드 기준의 요청 흐름도이며, 구조가 바뀌면 [generate-structure.mjs](docs/assets/source/generate-structure.mjs)로 갱신한다.
-
-</details>
-
 ## 다루는 문제
 
 - 조회 최적화: N+1, 페이징, 인덱스와 `EXPLAIN`
@@ -29,4 +20,3 @@ React · Spring Boot · JPA · MySQL · Redis · OCI
 
 - [컨벤션](CONVENTION.md): 기술 스택, 커밋, 테스트, REST API
 - [실행 방법](run.md)
-- [기술 선택 기록](docs/decision-log.md)
