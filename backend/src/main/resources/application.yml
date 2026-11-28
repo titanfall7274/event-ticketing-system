@@ -3,7 +3,8 @@ spring:
     name: ticketing
 
   config:
-    import: optional:file:./.env[.properties]
+    # 실행 디렉토리가 backend/든 저장소 루트든 .env를 찾도록 두 경로를 모두 적는다.
+    import: optional:file:./.env[.properties],optional:file:../.env[.properties]
 
   datasource:
     url: jdbc:postgresql://localhost:8001/${POSTGRES_DB:ticketing}
@@ -22,5 +23,7 @@ server:
   port: 8080
 
 jwt:
-  secret: ${JWT_SECRET}
+  # 로컬 기본값. 운영에서는 OS 환경변수 JWT_SECRET이 이 값을 덮는다.
+  # 파일(.env)에 JWT_SECRET으로 넣으면 jwt.secret으로 정규화되며 자기 참조가 되어 해석되지 않는다.
+  secret: ${JWT_SECRET:local-dev-secret-please-change-min-32-bytes}
   expiration-seconds: 3600
